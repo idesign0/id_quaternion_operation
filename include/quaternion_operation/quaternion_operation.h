@@ -27,7 +27,12 @@
  */
 
 // headers in ROS
+// tf2 renamed its headers to .hpp and dropped the .h shims after Kilted.
+#if __has_include(<tf2/LinearMath/Matrix3x3.hpp>)
+#include <tf2/LinearMath/Matrix3x3.hpp>
+#else
 #include <tf2/LinearMath/Matrix3x3.h>
+#endif
 
 #include <geometry_msgs/msg/quaternion.hpp>
 #include <geometry_msgs/msg/vector3.hpp>
